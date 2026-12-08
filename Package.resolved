@@ -1,0 +1,24 @@
+{
+  "originHash" : "762683c7bcc5aaa8341d13bd793f41110353aacbfc89ee41019644f59167f286",
+  "pins" : [
+    {
+      "identity" : "ddkit",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/kyouko-taiga/DDKit.git",
+      "state" : {
+        "branch" : "master",
+        "revision" : "918ce6fc255caf21759abaa1ae9a21e6d91da419"
+      }
+    },
+    {
+      "identity" : "swift-argument-parser",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/apple/swift-argument-parser.git",
+      "state" : {
+        "revision" : "6a52f3251125d74daf04fcbd5e6f08a75d074382",
+        "version" : "1.8.2"
+      }
+    }
+  ],
+  "version" : 3
+}
