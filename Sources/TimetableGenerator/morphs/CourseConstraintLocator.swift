@@ -1,8 +1,8 @@
 import DDKit
 
-/// A morphism that locates and applies course constraints to a given MFDD.  
+/// A morphism that locates and applies course constraints to a given MFDD (using CourseRoomSlotFilter).  
 /// We check if a room:timeslot pair is already assigned to a course, 
-/// to remove the possibility of assigning the same room:timeslot pair to another course.
+/// and filter out the possibility of assigning the same room:timeslot pair to another course.
 final class CourseConstraintLocator: Morphism {
     typealias DD = ScheduleSet
 
@@ -19,29 +19,35 @@ final class CourseConstraintLocator: Morphism {
     func apply(on pointer: ScheduleSet.Pointer) -> ScheduleSet.Pointer {
         // Check for trivial cases.
         guard !factory.isTerminal(pointer)
-        else { return pointer }
+            else { return pointer }
 
-        // Query the cache.
+        // Query the cache
+        // to see if the result of applying this morphism has already been computed
         if let result = cache[pointer] {
             return result
         }
         let result: ScheduleSet.Pointer
         
-        var take = pointer.pointee.take.mapValues(apply(on:))
-        var finalTake: [ScheduleValue: ScheduleSet.Pointer] = [:]
+        var take: [ScheduleValue: ScheduleSet.Pointer] = [:]
 
-        for (arc, child) in pointer.pointee.take.mapValues(apply(on:)) {
-            // Do something with each arc and child
-            if arc.scheduleId == 0 {
-                finalTake[arc] = apply(on: child)
-            }
+        // Iterate through the childs in the "take" dict of the current node
+        for (arc, child) in pointer.pointee.take {
+            // Use the custom CourseRoomSlotFilter morphism that filters out already used room:timeslot pairs
+            // TODO: Implement logic that traverses the MFDD (recursion)
+            let filter = factory.morphisms.uniquify(CourseRoomSlotFilter(
+                factory: factory,
+                usedPairs: [arc]
+            ))
+            take[arc] = filter.apply(on: child)
         }
-
+        
+        // Generate the new MFDD node with the updated "take" dict
         result = factory.node(
-            key: pointer.pointee.key, // The key to the current node
-            take: finalTake,               // Pointers to next nodes (childs)
-            skip: apply(on: pointer.pointee.skip)) // Pointer where to go if the value isn't in the take list
+            key: pointer.pointee.key,   // The key to the current node
+            take: take,                 // Pointers to next nodes (childs)
+            skip: factory.zero.pointer) // Pointer to the skip node (the node to go to if we skip this key)
 
+        cache[pointer] = result // Cache the result
         return result
     }
 
