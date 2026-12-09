@@ -1,52 +1,53 @@
+import DDKit 
+
+// A schedule is a mapping from courses to room:timeslot pairs
+// For example a schedule looks like this:
+// Key: Course 1, Value: (Room 1, Timeslot 1)
+
+public typealias ScheduleSet = MFDD<ScheduleKey, ScheduleValue>
 
 /// MFDD key representing either a course or a timeslot attribution.
 public struct ScheduleKey: Hashable {
     /// The course's unique identifier.
     public let courseId: Int
 
-    /// Whether this key represents a room or timeslot.
-    public let isRoom: Bool
-
-    public init(courseId: Int, isRoom: Bool) {
+    public init(courseId: Int) {
         self.courseId = courseId
-        self.isRoom = isRoom
     }
 }
 
 extension ScheduleKey: Comparable {
   public static func < (lhs: ScheduleKey, rhs: ScheduleKey) -> Bool {
-    // We want to sort by those that are rooms first, then those who are timeslots
-    // So we have for example (202.1:where) -> (202.1:when) -> (203.1:where) -> ...
-    let left = Double(lhs.courseId) + (lhs.isRoom ? 0 : 0.5)
-    let right = Double(rhs.courseId) + (rhs.isRoom ? 0 : 0.5)
+    // Sort by courseId
+    let left = lhs.courseId
+    let right = rhs.courseId
     return left < right
   }
 }
 
 extension ScheduleKey: CustomStringConvertible {
-    // String representation of the schedule key, for example, "202.1:where" or "202.1:when"
+    // String representation of the schedule key
     public var description: String {
-        return "{\(courseId):\(isRoom ? "where" : "when")}"
+        return "{\(courseId)}"
     }
 }
 
 /// MFDD arc representing either a room or timeslot attribution.
 public struct ScheduleValue: Hashable {
-    /// Room or timeslot ID.
-    public let value: Int
+    /// Room and timeslot IDs.
+    private let value: [Int]
 
-    /// Tells if the value is for a room or a timeslot.
-    public let isRoom: Bool
+    public var scheduleId: Int { value[0] }
+    public var roomId: Int { value[1] }
     
-    public init(value: Int, isRoom: Bool) {
-        self.value = value
-        self.isRoom = isRoom
+    public init(scheduleId: Int, roomId: Int) {
+        self.value = [scheduleId, roomId]
     }
 }
 
 extension ScheduleValue: CustomStringConvertible {
-    // String representation of the schedule value, for example, "room(1)" or "timeslot(2)"
+    // String representation of the schedule value, for example, "{slot(1):room(2)}"
     public var description: String {
-        return "{\(isRoom ? "room" : "timeslot")(\(value))}"
+        return "{slot(\(scheduleId)):room(\(roomId))}"
     }
 }
