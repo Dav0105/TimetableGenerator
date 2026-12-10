@@ -33,7 +33,6 @@ final class CourseConstraintLocator: Morphism {
         // Iterate through the childs in the "take" dict of the current node
         for (arc, child) in pointer.pointee.take {
             // Use the custom CourseRoomSlotFilter morphism that filters out already used room:timeslot pairs
-            // TODO: Implement logic that traverses the MFDD (recursion)
             let filter = factory.morphisms.uniquify(CourseRoomSlotFilter(
                 factory: factory,
                 usedPairs: [arc]

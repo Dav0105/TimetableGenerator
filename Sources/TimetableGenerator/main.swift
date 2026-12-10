@@ -23,16 +23,24 @@ struct TimetableGeneratorCommand: ParsableCommand {
         func run() throws {
             print("Generating timetables...")
             let courses: [Course] = [
-                Course(id: 1, name: "202.1"),
-                Course(id: 2, name: "202.2"),
-                Course(id: 3, name: "301.1"),
-                Course(id: 4, name: "301.2"),
+                Course(id: 0, name: "202.1"),
+                Course(id: 1, name: "202.2"),
+                Course(id: 2, name: "301.1"),
+                Course(id: 3, name: "301.2"),
+                Course(id: 4, name: "302.1"),
+                Course(id: 5, name: "303.1"),
+                Course(id: 6, name: "303.1"),
+                Course(id: 7, name: "303.1"),
             ]
-            Scheduler.getTimetables(
-                courses: courses, 
-                numRooms: 4, 
-                numSlots: 2
-            )
+            let elapsed = measure {
+                Scheduler.getTimetables(
+                    courses: courses, 
+                    numRooms: 3, 
+                    numSlots: 4
+                )
+            }
+
+            print("Time to generate: \(elapsed.humanFormat)")
         }
     }
 }

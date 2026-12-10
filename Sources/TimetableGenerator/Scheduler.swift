@@ -5,7 +5,7 @@ public struct Scheduler {
         guard !courses.isEmpty 
             else { fatalError("No courses were provided.") }
         
-        guard courses.count < numRooms * numSlots
+        guard courses.count <= numRooms * numSlots
             else { fatalError("There aren't enough rooms or timeslots to schedule all courses.") }
 
         let timeslots = (0..<numSlots)
@@ -30,14 +30,14 @@ public struct Scheduler {
         let initConfig = factory.morphisms.composition(of: insertionMorphs)
         mfdd = initConfig.apply(on: mfdd)
 
-        pwettyprint(mfdd: mfdd)
+        // pwettyprint(mfdd: mfdd)
         print(mfdd.count)
 
         let locator = CourseConstraintLocator(factory: factory)
         mfdd = locator.apply(on: mfdd)
     
         print("\nAfter applying course constraints:")
-        pwettyprint(mfdd: mfdd)
+        // pwettyprint(mfdd: mfdd)
         print(mfdd.count)
 
         return mfdd
