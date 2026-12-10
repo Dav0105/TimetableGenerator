@@ -45,6 +45,7 @@ final class CourseRoomSlotFilter: Morphism {
             key: pointer.pointee.key,
             take: take,
             skip: factory.zero.pointer)
+            
         cache[pointer] = result
         return result
     }

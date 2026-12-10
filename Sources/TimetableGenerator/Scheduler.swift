@@ -1,15 +1,12 @@
 import DDKit
 
 public struct Scheduler {
-    public static func getTimetables(
-        numRooms: Int = 2,
-        numSlots: Int = 3,
-    ) {
-        let courses: [Course] = [
-            Course(id: 1, name: "202.1"),
-            Course(id: 2, name: "202.2"),
-            Course(id: 3, name: "301.1"),
-        ]
+    public static func getTimetables(courses: [Course], numRooms: Int = 3, numSlots: Int = 2) -> ScheduleSet {
+        guard !courses.isEmpty 
+            else { fatalError("No courses were provided.") }
+        
+        guard courses.count < numRooms * numSlots
+            else { fatalError("There aren't enough rooms or timeslots to schedule all courses.") }
 
         let timeslots = (0..<numSlots)
         let rooms = (0..<numRooms)
@@ -34,12 +31,16 @@ public struct Scheduler {
         mfdd = initConfig.apply(on: mfdd)
 
         pwettyprint(mfdd: mfdd)
-        
+        print(mfdd.count)
+
         let locator = CourseConstraintLocator(factory: factory)
         mfdd = locator.apply(on: mfdd)
     
         print("\nAfter applying course constraints:")
         pwettyprint(mfdd: mfdd)
+        print(mfdd.count)
+
+        return mfdd
     }
 
     /// Prints the MFDD in a ✨ pretty ✨ human-readable format.

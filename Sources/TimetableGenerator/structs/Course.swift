@@ -1,5 +1,6 @@
 
 
+/// Class representing a course.
 public final class Course {
     /// The course's unique identifier.
     public let id: Int

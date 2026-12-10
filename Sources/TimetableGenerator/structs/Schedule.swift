@@ -6,7 +6,7 @@ import DDKit
 
 public typealias ScheduleSet = MFDD<ScheduleKey, ScheduleValue>
 
-/// MFDD key representing either a course or a timeslot attribution.
+/// MFDD key representing a course.
 public struct ScheduleKey: Hashable {
     /// The course's unique identifier.
     public let courseId: Int
