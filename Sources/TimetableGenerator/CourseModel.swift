@@ -69,14 +69,14 @@ public struct CourseModel: Codable {
     mfdd = locator.apply(on: mfdd)
 
     print("\nAfter applying course constraints:")
-    pwettyprint(mfdd: mfdd)
+    printBySlot(mfdd: mfdd)
     print(mfdd.count)
 
     return mfdd
   }
 
-  /// Prints the MFDD in a ✨ pretty ✨ human-readable format.
-  public func pwettyprint(mfdd: MFDD<ScheduleKey, ScheduleValue>) {
+  /// Prints the MFDD sorted by course.
+  public func printByCourse(mfdd: MFDD<ScheduleKey, ScheduleValue>) {
     guard !mfdd.isEmpty else {
       print("MFDD is empty :c")
       return
@@ -84,6 +84,22 @@ public struct CourseModel: Codable {
     for schedule in mfdd {
       // Sort the schedule by courseId
       let sorted = schedule.sorted(by: { a, b in a.key < b.key })
+      for (assignment, value) in sorted {
+        print("\(assignment):\(value)", terminator: " -> ")
+      }
+      print("T")
+    }
+  }
+
+  /// Print the MFDD sorted by timeslot.
+  public func printBySlot(mfdd: MFDD<ScheduleKey, ScheduleValue>) {
+    guard !mfdd.isEmpty else {
+      print("MFDD is empty :c")
+      return
+    }
+    for schedule in mfdd {
+      // Sort the schedule by slotId
+      let sorted = schedule.sorted(by: { a, b in a.value.scheduleId < b.value.scheduleId })
       for (assignment, value) in sorted {
         print("\(assignment):\(value)", terminator: " -> ")
       }

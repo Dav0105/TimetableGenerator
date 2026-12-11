@@ -43,9 +43,9 @@ final class CourseConstraintLocator: Morphism {
 
     // Generate the new MFDD node with the updated "take" dict
     result = factory.node(
-      key: pointer.pointee.key,  // The key to the current node
-      take: take,  // Pointers to next nodes (childs)
-      skip: factory.zero.pointer)  // Pointer to the skip node (the node to go to if we skip this key)
+      key: pointer.pointee.key,   // The key to the current node
+      take: take,                 // Pointers to next nodes (childs)
+      skip: factory.zero.pointer) // Pointer to the skip node (the node to go to if we skip this key)
 
     cache[pointer] = result  // Cache the result
     return result
