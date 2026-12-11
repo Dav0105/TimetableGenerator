@@ -1,0 +1,20 @@
+{
+    "settings": {
+        "numRooms": 2,
+        "numSlots": 3
+    },
+    "courses": [
+        {
+            "id": 0,
+            "name": "203.1"
+        },
+        {
+            "id": 1,
+            "name": "203.2"
+        },
+        {
+            "id": 2,
+            "name": "367.1"
+        }
+    ]
+}
