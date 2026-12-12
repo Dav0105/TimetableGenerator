@@ -5,8 +5,9 @@
     },
     "courses": [
         {
-            "id": 0,
-            "name": "203.1"
+            "id": 3,
+            "name": "203.1",
+            "constraints": [1]
         },
         {
             "id": 1,

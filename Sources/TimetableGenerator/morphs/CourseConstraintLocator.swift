@@ -9,17 +9,22 @@ final class CourseConstraintLocator: Morphism {
   /// The factory that creates the nodes handled by this morphism.
   public unowned let factory: ScheduleSet.Factory
 
+  /// The model containing the courses
+  public let model: CourseModel
+
   /// The morphism's cache.
   private var cache: [ScheduleSet.Pointer: ScheduleSet.Pointer] = [:]
 
-  init(factory: ScheduleSet.Factory) {
+  init(factory: ScheduleSet.Factory, model: CourseModel) {
     self.factory = factory
+    self.model = model
   }
 
   func apply(on pointer: ScheduleSet.Pointer) -> ScheduleSet.Pointer {
     // Check for trivial cases.
     guard !factory.isTerminal(pointer)
       else { return pointer }
+
 
     // Query the cache
     // to see if the result of applying this morphism has already been computed
@@ -36,7 +41,8 @@ final class CourseConstraintLocator: Morphism {
       let filter = factory.morphisms.uniquify(
         CourseRoomSlotFilter(
           factory: factory,
-          usedPairs: [arc]
+          usedPairs: [arc],
+          model: model
         ))
       take[arc] = filter.apply(on: child)
     }

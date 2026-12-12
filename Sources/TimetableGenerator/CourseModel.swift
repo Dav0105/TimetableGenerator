@@ -4,7 +4,7 @@ import Foundation
 public struct CourseModel: Codable {
 
   /// The courses contained in this model.
-  public let courses: [Course]
+  public let courses: [Int: Course]
 
   /// The number of rooms available for scheduling.
   public let numRooms: Int
@@ -14,7 +14,34 @@ public struct CourseModel: Codable {
 
   /// Initializes a course model with a set of courses.
   public init(courses: [Course], numRooms: Int, numSlots: Int) {
-    self.courses = courses
+    let courseDict = Dictionary(
+      uniqueKeysWithValues: courses.map { ($0.id, $0) }
+    )
+    
+    // Add constraint to the other course, to ensure that if _course A_ has a constraint on _course B_
+    // then _course B_ also has a constraint on _course A_.
+    for (id, course) in courseDict {
+      for constraintId in course.constraints {
+        let constraintCourse = courseDict[constraintId]
+
+        // Check if the course linked to that constraint ID exists
+        if constraintCourse == nil {
+          fatalError("Course \(id) has a constraint on course \(constraintId), but that course does not exist.")
+        }
+
+        // Check if the course has a constraint on itself
+        if constraintCourse!.id == id {
+          fatalError("Course \(id) has a constraint on itself.")
+        }
+        
+        // Check if the constraint has already been added
+        if !constraintCourse!.constraints.contains(id) {
+          constraintCourse?.constraints.append(id)
+        }
+      }
+    }
+
+    self.courses = courseDict
     self.numRooms = numRooms
     self.numSlots = numSlots
   }
@@ -24,9 +51,7 @@ public struct CourseModel: Codable {
     let container = try decoder.singleValueContainer()
     let json = try container.decode(JSONModel.self)
 
-    self.courses = json.courses
-    self.numRooms = json.settings.numRooms
-    self.numSlots = json.settings.numSlots
+    self.init(courses: json.courses, numRooms: json.settings.numRooms, numSlots: json.settings.numSlots)
   }
 
   /// Returns a MFDD representing all possible timetables.
@@ -39,6 +64,10 @@ public struct CourseModel: Codable {
     guard courses.count <= numRooms * numSlots
       else { fatalError("There aren't enough rooms or timeslots to schedule all courses.") }
 
+    for c in courses.values {
+      print("Course \(c.id) has constraints: \(c.constraints)")
+    }
+
     let timeslots = (0..<numSlots)
     let rooms = (0..<numRooms)
 
@@ -46,7 +75,7 @@ public struct CourseModel: Codable {
     var mfdd = factory.encode(family: factory.one)
 
     // Initial timetables
-    let insertionMorphs = courses.flatMap({ course in
+    let insertionMorphs = courses.values.flatMap({ course in
       rooms.flatMap({ roomId in
         timeslots.map({ slotId in
           factory.morphisms.insert(
@@ -65,11 +94,11 @@ public struct CourseModel: Codable {
     print(mfdd.count)
 
     // Filter timetables
-    let locator = CourseConstraintLocator(factory: factory)
+    let locator = CourseConstraintLocator(factory: factory, model: self)
     mfdd = locator.apply(on: mfdd)
 
     print("\nAfter applying course constraints:")
-    printBySlot(mfdd: mfdd)
+    // printBySlot(mfdd: mfdd)
     print(mfdd.count)
 
     return mfdd
