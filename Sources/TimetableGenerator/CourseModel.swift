@@ -97,8 +97,26 @@ public struct CourseModel: Codable {
     let locator = CourseConstraintLocator(factory: factory, model: self)
     mfdd = locator.apply(on: mfdd)
 
+    // Check if there is any constraint 
+    let hasConstraints: Bool = courses.map { (_, course) in
+      !course.constraints.isEmpty
+    }.contains(true)
+
+    // Apply course constraints if there are any
+    print(mfdd.count)
+    if hasConstraints {
+      let filter = factory.morphisms.uniquify(
+        CourseConstraintChecker(
+          factory: factory,
+          model: self,
+          constraintsToCheck: [:]
+        )
+      )
+      mfdd = filter.apply(on: mfdd)
+    }
+
     print("\nAfter applying course constraints:")
-    // printBySlot(mfdd: mfdd)
+    printByCourse(mfdd: mfdd)
     print(mfdd.count)
 
     return mfdd
