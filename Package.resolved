@@ -1,5 +1,5 @@
 {
-  "originHash" : "762683c7bcc5aaa8341d13bd793f41110353aacbfc89ee41019644f59167f286",
+  "originHash" : "4f5117629922c056ec67676a655f3d08ebe6aaa663c554a79ff8b037dec8aa7d",
   "pins" : [
     {
       "identity" : "ddkit",
@@ -8,6 +8,15 @@
       "state" : {
         "branch" : "master",
         "revision" : "918ce6fc255caf21759abaa1ae9a21e6d91da419"
+      }
+    },
+    {
+      "identity" : "fastcsv",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/wombat2k/FastCSV.git",
+      "state" : {
+        "revision" : "da3467049a12475e1a2aac0614cf67031f06dd7a",
+        "version" : "1.1.4"
       }
     },
     {

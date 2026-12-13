@@ -49,7 +49,7 @@ final class CourseConstraintChecker: Morphism {
       var newConstraintsToCheck = constraintsToCheck
       // Add new constraints to check for the next course
       if !course.constraints.isEmpty {
-        print("Course \(course.id) has constraints: \(course.constraints)")
+        // print("Course \(course.id) has constraints: \(course.constraints)")
         let coursesToCheck = course.constraints
         for c in coursesToCheck {
           // Add only constraints for courses with a higher id than the current course
@@ -61,7 +61,7 @@ final class CourseConstraintChecker: Morphism {
             newConstraintsToCheck[c]?.append(arc.scheduleId)
           }
         }
-        print("New constraints: \(newConstraintsToCheck)")
+        // print("New constraints: \(newConstraintsToCheck)")
       }
 
       take[arc] = CourseConstraintChecker(

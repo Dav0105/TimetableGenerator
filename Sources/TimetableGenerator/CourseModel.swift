@@ -55,7 +55,7 @@ public struct CourseModel: Codable {
   }
 
   /// Returns a MFDD representing all possible timetables.
-  public func getTimetables()
+  public func getTimetables(factory: ScheduleSet.Factory)
     -> ScheduleSet
   {
     guard !courses.isEmpty
@@ -64,14 +64,9 @@ public struct CourseModel: Codable {
     guard courses.count <= numRooms * numSlots
       else { fatalError("There aren't enough rooms or timeslots to schedule all courses.") }
 
-    for c in courses.values {
-      print("Course \(c.id) has constraints: \(c.constraints)")
-    }
-
     let timeslots = (0..<numSlots)
     let rooms = (0..<numRooms)
 
-    let factory = MFDDFactory<ScheduleKey, ScheduleValue>()
     var mfdd = factory.encode(family: factory.one)
 
     // Initial timetables
@@ -90,8 +85,7 @@ public struct CourseModel: Codable {
     let initConfig = factory.morphisms.composition(of: insertionMorphs)
     mfdd = initConfig.apply(on: mfdd)
 
-    // pwettyprint(mfdd: mfdd)
-    print(mfdd.count)
+    // print(mfdd.count)
 
     // Filter timetables
     let locator = CourseConstraintLocator(factory: factory, model: self)
@@ -115,42 +109,10 @@ public struct CourseModel: Codable {
       mfdd = filter.apply(on: mfdd)
     }
 
-    print("\nAfter applying course constraints:")
-    printByCourse(mfdd: mfdd)
-    print(mfdd.count)
+    // print("\nAfter applying course constraints:")
+    // printByCourse(mfdd: mfdd)
+    // print(mfdd.count)
 
     return mfdd
-  }
-
-  /// Prints the MFDD sorted by course.
-  public func printByCourse(mfdd: MFDD<ScheduleKey, ScheduleValue>) {
-    guard !mfdd.isEmpty else {
-      print("MFDD is empty :c")
-      return
-    }
-    for schedule in mfdd {
-      // Sort the schedule by courseId
-      let sorted = schedule.sorted(by: { a, b in a.key < b.key })
-      for (assignment, value) in sorted {
-        print("\(assignment):\(value)", terminator: " -> ")
-      }
-      print("T")
-    }
-  }
-
-  /// Print the MFDD sorted by timeslot.
-  public func printBySlot(mfdd: MFDD<ScheduleKey, ScheduleValue>) {
-    guard !mfdd.isEmpty else {
-      print("MFDD is empty :c")
-      return
-    }
-    for schedule in mfdd {
-      // Sort the schedule by slotId
-      let sorted = schedule.sorted(by: { a, b in a.value.scheduleId < b.value.scheduleId })
-      for (assignment, value) in sorted {
-        print("\(assignment):\(value)", terminator: " -> ")
-      }
-      print("T")
-    }
   }
 }
