@@ -85,8 +85,6 @@ public struct CourseModel: Codable {
     let initConfig = factory.morphisms.composition(of: insertionMorphs)
     mfdd = initConfig.apply(on: mfdd)
 
-    // print(mfdd.count)
-
     // Filter timetables
     let locator = CourseConstraintLocator(factory: factory, model: self)
     mfdd = locator.apply(on: mfdd)
@@ -108,10 +106,6 @@ public struct CourseModel: Codable {
       )
       mfdd = filter.apply(on: mfdd)
     }
-
-    // print("\nAfter applying course constraints:")
-    // printByCourse(mfdd: mfdd)
-    // print(mfdd.count)
 
     return mfdd
   }

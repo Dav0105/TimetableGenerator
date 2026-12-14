@@ -35,9 +35,6 @@ final class CourseRoomSlotFilter: Morphism {
 
     // Iterate on each child node in the "take" dictionary of the current node
     var take: [ScheduleValue: ScheduleSet.Pointer] = [:]
-
-    // Get the current course
-    let currCourse = model.courses[pointer.pointee.key.courseId]!
     
     for (arc, child) in pointer.pointee.take.mapValues(apply(on:)) {
       // Only take child nodes where room:timeslot pair is not already used

@@ -35,8 +35,10 @@ struct CSV {
       for (key, value) in timetable.sorted(by: { a, b in a.key.courseId < b.key.courseId }) {
         let room = value.roomId
         let slot = value.scheduleId
+        
         let colIndex = 1 + (room * model.numRooms) + slot
-        row[colIndex] = "\(key.courseId)"
+        let courseName = model.courses[key.courseId]!.name
+        row[colIndex] = "\(courseName)"
       }
 
       try writer.writeRow(row)

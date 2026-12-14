@@ -9,14 +9,18 @@ public final class Course: Codable {
   /// The course's name.
   public let name: String
 
+  /// The course's duration in slots.
+  public let duration: Int
+
   /// Ids of the course's constraints.  
   /// A constraint is a course that cannot be scheduled in the same timeslot as this course.
   public var constraints: [Int]
 
-  public init(id: Int, name: String, constraints: [Int] = []) {
+  public init(id: Int, name: String, constraints: [Int] = [], duration: Int = 1) {
     self.id = id
     self.name = name
     self.constraints = constraints
+    self.duration = duration
   }
 
   /// Init that the JSONDecoder uses
@@ -26,6 +30,8 @@ public final class Course: Codable {
     self.name = try container.decode(String.self, forKey: .name)
     // If the key isn't present in the JSON, default the constraints to an empty array (no constraints)
     self.constraints = try container.decodeIfPresent([Int].self, forKey: .constraints) ?? []
+    // If the key isn't present in the JSON, default the duration to 1 slot
+    self.duration = try container.decodeIfPresent(Int.self, forKey: .duration) ?? 1
   }
 
   /// Keys that we want to decode from the JSON
@@ -33,6 +39,7 @@ public final class Course: Codable {
     case id
     case name
     case constraints
+    case duration
   }
 }
 
