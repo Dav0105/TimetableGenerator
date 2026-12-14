@@ -25,7 +25,7 @@ final class CourseRoomSlotFilter: Morphism {
   func apply(on pointer: ScheduleSet.Pointer) -> ScheduleSet.Pointer {
     // Check for trivial cases.
     guard !factory.isTerminal(pointer)
-      else { return factory.one.pointer }
+      else { return pointer }
 
     // Query the cache.
     if let result = cache[pointer] {
@@ -38,7 +38,7 @@ final class CourseRoomSlotFilter: Morphism {
     // Iterate on each child node in the "take" dictionary of the current node
     var take: [ScheduleValue: ScheduleSet.Pointer] = [:]
     
-    for (arc, child) in pointer.pointee.take.mapValues(apply(on:)) {
+    for (arc, child) in pointer.pointee.take {
       // Generate pairs based on the course duration
       let coursePairs = (0..<course.duration).map({ offset in
         ScheduleValue(scheduleId: arc.scheduleId + offset, roomId: arc.roomId)

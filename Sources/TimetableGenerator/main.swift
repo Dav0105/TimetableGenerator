@@ -43,12 +43,12 @@ struct TimetableGeneratorCommand: ParsableCommand {
         mfdd = model.getTimetables(factory: factory)
       }
 
-      printByCourse(mfdd: mfdd)
+      // printByCourse(mfdd: mfdd)
       print("Took \(elapsedTime.humanFormat) seconds to read and generate \(mfdd.count) timetables.")
 
       // Write to CSV
       let csvWriter = CSV(filePath: outputPath, model: model)
-      try csvWriter.write(timetables: mfdd)
+      try csvWriter.writeByRoom(timetables: mfdd)
       print("Successfully wrote \(mfdd.count) timetables to '\(outputPath)'.")
     }
   }

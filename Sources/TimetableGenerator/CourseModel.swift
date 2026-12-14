@@ -84,6 +84,7 @@ public struct CourseModel: Codable {
     })
     let initConfig = factory.morphisms.composition(of: insertionMorphs)
     mfdd = initConfig.apply(on: mfdd)
+    // print("Generated \(mfdd.count) initial values.")
 
     // Filter timetables
     let roomSlotFilter = factory.morphisms.uniquify(
@@ -101,7 +102,6 @@ public struct CourseModel: Codable {
     }.contains(true)
 
     // Apply course constraints if there are any
-    print(mfdd.count)
     if hasConstraints {
       let constraintFilter = factory.morphisms.uniquify(
         CourseConstraintChecker(

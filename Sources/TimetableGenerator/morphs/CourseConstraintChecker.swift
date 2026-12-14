@@ -11,12 +11,12 @@ final class CourseConstraintChecker: Morphism {
 
   /// Dictionnary of `courseId:[schedules]` to check
   /// representing the constraints
-  public var constraintsToCheck: [Int: [Int]]
+  public var constraintsToCheck: [Int: Set<Int>]
 
   /// The morphism's cache.
   private var cache: [ScheduleSet.Pointer: ScheduleSet.Pointer] = [:]
 
-  init(factory: ScheduleSet.Factory, model: CourseModel, constraintsToCheck: [Int: [Int]]) {
+  init(factory: ScheduleSet.Factory, model: CourseModel, constraintsToCheck: [Int: Set<Int>]) {
     self.factory = factory
     self.model = model
     self.constraintsToCheck = constraintsToCheck
@@ -62,7 +62,8 @@ final class CourseConstraintChecker: Morphism {
             }
             // Fetch schedulesIds used by the course
             let scheduleIds = Set(arc.scheduleId ..< arc.scheduleId + course.duration)
-            newConstraintsToCheck[c]?.append(contentsOf: scheduleIds)
+            // Insert elements into the set for the course c
+            newConstraintsToCheck[c]?.formUnion(scheduleIds)
           }
         }
         // print("New constraints: \(newConstraintsToCheck)")

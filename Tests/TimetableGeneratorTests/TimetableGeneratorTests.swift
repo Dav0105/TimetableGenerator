@@ -132,7 +132,7 @@ import Testing
     
     // Check that course1.slot = 0 and course2.slot = 2 is not present in the result
     #expect(!result.contains([
-        ScheduleKey(courseId: 1): ScheduleValue(scheduleId: 1, roomId: 0), ScheduleKey(courseId: 2): ScheduleValue(scheduleId: 2, roomId: 0)
+        ScheduleKey(courseId: 1): ScheduleValue(scheduleId: 0, roomId: 0), ScheduleKey(courseId: 2): ScheduleValue(scheduleId: 2, roomId: 0)
     ]), "Expected that course1 and course 2 do not overlap the same timeslots, but did")
 }
 
