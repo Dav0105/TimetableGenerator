@@ -1,5 +1,6 @@
 import FastCSV
 
+/// Small utility to write a set of timetables to a CSV file.
 struct CSV {
   let filePath: String
   let model: CourseModel
@@ -9,6 +10,7 @@ struct CSV {
     self.model = model
   }
 
+  /// Writes the provided timetables to a CSV file.
   func write(timetables: ScheduleSet) throws {
     // https://github.com/wombat2k/FastCSV#writing-csv
     let writer = try CSVWriter(toPath: filePath)
@@ -35,10 +37,13 @@ struct CSV {
       for (key, value) in timetable.sorted(by: { a, b in a.key.courseId < b.key.courseId }) {
         let room = value.roomId
         let slot = value.scheduleId
-        
-        let colIndex = 1 + (room * model.numRooms) + slot
-        let courseName = model.courses[key.courseId]!.name
-        row[colIndex] = "\(courseName)"
+
+        let courseObj = model.courses[key.courseId]!
+        for durationOffset in (0..<courseObj.duration) {
+          let colIndex = 1 + (slot + durationOffset) * model.numRooms + room
+          let courseName = courseObj.name
+          row[colIndex] = "\(courseName)"
+        }
       }
 
       try writer.writeRow(row)

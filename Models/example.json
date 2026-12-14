@@ -1,21 +1,18 @@
 {
     "settings": {
         "numRooms": 2,
-        "numSlots": 2
+        "numSlots": 3
     },
     "courses": [
         {
             "id": 1,
-            "name": "203.1",
-            "constraints": [2, 3]
+            "name": "A",
+            "duration": 2,
+            "constraints": [2]
         },
         {
             "id": 2,
-            "name": "203.2"
-        },
-        {
-            "id": 3,
-            "name": "204.2"
+            "name": "B",
         }
     ]
 }

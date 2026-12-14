@@ -39,7 +39,12 @@ public struct ScheduleValue: Hashable {
   /// scheduleId and lower 32 bits for roomId
   private let value: Int64
 
+  /// The first schedule ID (timeslot) of the arc.  
+  /// To get all timeslots, add the course's duration to this value,
+  /// such as: `(scheduleId + course.duration - 1)`
   public var scheduleId: Int { Int(value >> 32) }
+
+  /// The room ID of the arc.
   public var roomId: Int { Int((value << 32) >> 32) }
 
   public init(scheduleId: Int, roomId: Int) {

@@ -40,7 +40,9 @@ final class CourseConstraintChecker: Morphism {
     for (arc, child) in pointer.pointee.take {
       // Verify constraints for the current course
       if let currConstraints = constraintsToCheck[course.id] {
-        if currConstraints.contains(arc.scheduleId) {
+        // Fetch schedulesIds used by the course
+        let scheduleIds = Set(arc.scheduleId ..< arc.scheduleId + course.duration)
+        if scheduleIds.intersection(currConstraints).count > 0 {
           // If the current scheduleId is in the constraints, drop this arc
           continue
         }
@@ -58,7 +60,9 @@ final class CourseConstraintChecker: Morphism {
             if newConstraintsToCheck[c] == nil {
               newConstraintsToCheck[c] = []
             }
-            newConstraintsToCheck[c]?.append(arc.scheduleId)
+            // Fetch schedulesIds used by the course
+            let scheduleIds = Set(arc.scheduleId ..< arc.scheduleId + course.duration)
+            newConstraintsToCheck[c]?.append(contentsOf: scheduleIds)
           }
         }
         // print("New constraints: \(newConstraintsToCheck)")

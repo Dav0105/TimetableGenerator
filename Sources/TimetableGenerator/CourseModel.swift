@@ -86,8 +86,14 @@ public struct CourseModel: Codable {
     mfdd = initConfig.apply(on: mfdd)
 
     // Filter timetables
-    let locator = CourseConstraintLocator(factory: factory, model: self)
-    mfdd = locator.apply(on: mfdd)
+    let roomSlotFilter = factory.morphisms.uniquify(
+      CourseRoomSlotFilter(
+        factory: factory,
+        usedPairs: [],
+        model: self
+      )
+    )
+    mfdd = roomSlotFilter.apply(on: mfdd)
 
     // Check if there is any constraint 
     let hasConstraints: Bool = courses.map { (_, course) in
@@ -97,14 +103,14 @@ public struct CourseModel: Codable {
     // Apply course constraints if there are any
     print(mfdd.count)
     if hasConstraints {
-      let filter = factory.morphisms.uniquify(
+      let constraintFilter = factory.morphisms.uniquify(
         CourseConstraintChecker(
           factory: factory,
           model: self,
           constraintsToCheck: [:]
         )
       )
-      mfdd = filter.apply(on: mfdd)
+      mfdd = constraintFilter.apply(on: mfdd)
     }
 
     return mfdd
