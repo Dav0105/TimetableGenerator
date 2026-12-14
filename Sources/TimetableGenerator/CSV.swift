@@ -53,7 +53,7 @@ struct CSV {
 
   /// Writes the provided timetables to a CSV file,
   /// with a line for each room
-  func writeByRoom(timetables: ScheduleSet) throws {
+  func writeByRoom(timetables: ScheduleSet, n: Int = 100_000) throws {
     // https://github.com/wombat2k/FastCSV#writing-csv
     let writer = try CSVWriter(toPath: filePath)
 
@@ -68,7 +68,7 @@ struct CSV {
     try writer.writeHeaders(header)
 
     // Schedules
-    for (index, timetable) in timetables.enumerated() {
+    for (index, timetable) in timetables.enumerated().prefix(n) {
       for r in rooms {
         var row: [String] = [String](repeating: "", count: header.count)
         // Schedule ID
