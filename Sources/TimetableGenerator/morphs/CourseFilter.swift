@@ -1,5 +1,7 @@
 import DDKit
 
+/// Custom morphism that filters out already used room:timeslot pairs for a course in the MFDD, 
+/// and checks for constraints between courses.
 final class CourseFilter: Morphism {
   typealias DD = ScheduleSet
 
@@ -13,7 +15,8 @@ final class CourseFilter: Morphism {
   public var usedPairs: Set<ScheduleValue>
 
   /// Dictionary of `courseId:[schedules]` to check, 
-  /// representing the constraints
+  /// representing the constraints  
+  /// If the value is `nil`, the constraint checking will be skipped.
   public var constraintsToCheck: [Int: Set<Int>]?
 
   /// The morphism's cache.
@@ -42,13 +45,14 @@ final class CourseFilter: Morphism {
     // Iterate on each child node in the "take" dictionary of the current node
     var take: [ScheduleValue: ScheduleSet.Pointer] = [:]
     
-    for (arc, child) in pointer.pointee.take.mapValues(apply(on:)) {
+    for (arc, child) in pointer.pointee.take {
       // Generate pairs based on the course duration
       let coursePairs = (0..<course.duration).map({ offset in
         ScheduleValue(scheduleId: arc.scheduleId + offset, roomId: arc.roomId)
       })
 
       var newConstraintsToCheck: [Int: Set<Int>]?
+      // If there are no constraints, 
       if constraintsToCheck != nil {
         // Verify constraints for the current course
         if let currConstraints = constraintsToCheck![course.id] {
