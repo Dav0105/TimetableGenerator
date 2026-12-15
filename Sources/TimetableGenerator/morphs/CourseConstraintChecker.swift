@@ -41,8 +41,9 @@ final class CourseConstraintChecker: Morphism {
       // Verify constraints for the current course
       if let currConstraints = constraintsToCheck[course.id] {
         // Fetch schedulesIds used by the course
-        let scheduleIds = Set(arc.scheduleId ..< arc.scheduleId + course.duration)
-        if scheduleIds.intersection(currConstraints).count > 0 {
+        let scheduleIds = arc.scheduleId ..< arc.scheduleId + course.duration
+
+        if currConstraints.intersection(scheduleIds).count > 0 {
           // If the current scheduleId is in the constraints, drop this arc
           continue
         }
