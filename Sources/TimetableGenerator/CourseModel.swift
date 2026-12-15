@@ -1,6 +1,7 @@
 import DDKit
 import Foundation
 
+/// Represents a model containing courses, rooms and timeslots for scheduling.
 public struct CourseModel: Codable {
 
   /// The courses contained in this model.

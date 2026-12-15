@@ -9,7 +9,7 @@ final class CourseConstraintChecker: Morphism {
   /// The model containing the courses
   public let model: CourseModel
 
-  /// Dictionnary of `courseId:[schedules]` to check
+  /// Dictionnary of `courseId:[schedules]` to check,
   /// representing the constraints
   public var constraintsToCheck: [Int: Set<Int>]
 
@@ -51,7 +51,6 @@ final class CourseConstraintChecker: Morphism {
       var newConstraintsToCheck = constraintsToCheck
       // Add new constraints to check for the next course
       if !course.constraints.isEmpty {
-        // print("Course \(course.id) has constraints: \(course.constraints)")
         let coursesToCheck = course.constraints
         for c in coursesToCheck {
           // Add only constraints for courses with a higher id than the current course
@@ -66,7 +65,6 @@ final class CourseConstraintChecker: Morphism {
             newConstraintsToCheck[c]?.formUnion(scheduleIds)
           }
         }
-        // print("New constraints: \(newConstraintsToCheck)")
       }
 
       take[arc] = CourseConstraintChecker(

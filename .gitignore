@@ -7,3 +7,7 @@ DerivedData/
 .swiftpm/configuration/build-cache-config.json
 .swiftpm/xcode/package.xcworkspace/contents.xcworkspacedata
 .netrc
+out.csv
+out.perf
+perf.data
+perf.data.old

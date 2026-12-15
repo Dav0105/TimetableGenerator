@@ -12,7 +12,9 @@ To run in without debug:
 swift run -c release TimetableGenerator generate ./Models/example.json
 ```
 
-## JSON Import
+_You can choose the output filename by using the optional `--output-path <PATH>` argument. By default, the result will be printed as `out.csv` in the same folder as the executable._
+
+### JSON Import
 Here is a small example of how the input JSON file should look like:
 ```json
 {
@@ -28,7 +30,8 @@ Here is a small example of how the input JSON file should look like:
         },
         {
             "id": 2,
-            "name": "203.2"
+            "name": "203.2",
+            "duration": 2
         }
     ]
 }
@@ -40,5 +43,49 @@ For settings:
 For courses, in each course:
 - `id`, the **unique** identifier of the course
 - `name`, a human readable name for the course
+- `duration`, the duration of the course in timeslots.
 - `constraints`, an array containing `courseId`s that we do not want to schedule at the same time
   - For example if _course 1_ has a constraint on _course 2_, those two courses won't be scheduled at the same timeslots.
+
+## Tests
+To execute tests (which are in the `Tests` folder), run the following:
+```bash
+swift test
+```
+
+## Structure
+The code is structured as follows: 
+```sh
+<root>
+├─ Models
+├─ Package.resolved
+├─ Package.swift
+├─ README.md
+├─ Sources
+│  └─ TimetableGenerator
+│     ├─ CourseModel+Codable.swift
+│     ├─ CourseModel.swift
+│     ├─ main.swift
+│     ├─ morphs
+│     │  ├── CourseConstraintChecker.swift
+│     │  └── CourseRoomSlotFilter.swift
+│     ├─ structs
+│     │  ├── Course.swift
+│     │  ├── JSONModel.swift
+│     │  ├── Schedule.swift
+│     │  └── Settings.swift
+│     └─ utils
+│        ├─ CSV.swift
+│        └─ Stopwatch.swift
+└─ Tests
+   └─ TimetableGeneratorTests
+```
+
+- `Models`: Contains JSON example inputs
+- `Sources`: Code of the main app
+  - `CourseModel.swift`:
+  - `main.swift`: Entrypoint of the app
+  - `morphs`: Contains custom morphisms used by the MFDD
+  - `structs`: Structs and data classes used thoughout the app
+  - `utils`: Utility classes, such as the CSV file generator
+- `Tests`: Contains the unit tests
