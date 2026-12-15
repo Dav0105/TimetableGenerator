@@ -57,10 +57,10 @@ swift test
 The code is structured as follows: 
 ```sh
 <root>
-├─ Models
-├─ Package.resolved
 ├─ Package.swift
+├─ Generate FlameGraph.sh
 ├─ README.md
+├─ Models
 ├─ Sources
 │  └─ TimetableGenerator
 │     ├─ CourseModel+Codable.swift
@@ -82,8 +82,9 @@ The code is structured as follows:
 ```
 
 - `Models`: Contains JSON example inputs
+- `Generate FlameGraph.sh`: Small script that executes `perf` to generate a `.perf` file with profiling info. The output can be visualized using a website such as https://www.speedscope.app/ or https://profiler.firefox.com.
 - `Sources`: Code of the main app
-  - `CourseModel.swift`:
+  - `CourseModel.swift`: Model containing the code to generate the timetables.
   - `main.swift`: Entrypoint of the app
   - `morphs`: Contains custom morphisms used by the MFDD
   - `structs`: Structs and data classes used thoughout the app
