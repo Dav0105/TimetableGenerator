@@ -37,7 +37,7 @@ final class CourseConstraintChecker: Morphism {
     let course = model.courses[pointer.pointee.key.courseId]!
 
     var take: [ScheduleValue: ScheduleSet.Pointer] = [:]
-    for (arc, child) in pointer.pointee.take {
+    for (arc, child) in pointer.pointee.take.mapValues(apply(on:)) {
       // Verify constraints for the current course
       if let currConstraints = constraintsToCheck[course.id] {
         // Fetch schedulesIds used by the course
