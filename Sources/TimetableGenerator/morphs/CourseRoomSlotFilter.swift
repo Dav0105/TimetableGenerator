@@ -38,7 +38,7 @@ final class CourseRoomSlotFilter: Morphism {
     // Iterate on each child node in the "take" dictionary of the current node
     var take: [ScheduleValue: ScheduleSet.Pointer] = [:]
     
-    for (arc, child) in pointer.pointee.take {
+    for (arc, child) in pointer.pointee.take.mapValues(apply(on:)) {
       // Generate pairs based on the course duration
       let coursePairs = (0..<course.duration).map({ offset in
         ScheduleValue(scheduleId: arc.scheduleId + offset, roomId: arc.roomId)

@@ -87,32 +87,20 @@ public struct CourseModel: Codable {
     mfdd = initConfig.apply(on: mfdd)
     // print("Generated \(mfdd.count) initial values.")
 
-    // Filter timetables
-    let roomSlotFilter = factory.morphisms.uniquify(
-      CourseRoomSlotFilter(
-        factory: factory,
-        usedPairs: [],
-        model: self
-      )
-    )
-    mfdd = roomSlotFilter.apply(on: mfdd)
-
     // Check if there is any constraint 
     let hasConstraints: Bool = courses.map { (_, course) in
       !course.constraints.isEmpty
     }.contains(true)
 
-    // Apply course constraints if there are any
-    if hasConstraints {
-      let constraintFilter = factory.morphisms.uniquify(
-        CourseConstraintChecker(
-          factory: factory,
-          model: self,
-          constraintsToCheck: [:]
-        )
+    // Apply the CourseFilter morphism to filter out invalid schedules and ensure that constraints are respected
+    mfdd = factory.morphisms.uniquify(
+      CourseFilter(
+        factory: factory,
+        model: self,
+        usedPairs: [],
+        constraintsToCheck: hasConstraints ? [:] : nil // If there are no constraints, set value to nil to skip checking constraints
       )
-      mfdd = constraintFilter.apply(on: mfdd)
-    }
+    ).apply(on: mfdd)
 
     return mfdd
   }
