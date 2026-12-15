@@ -92,7 +92,6 @@ final class CourseConstraintChecker: Morphism {
     lhs: CourseConstraintChecker,
     rhs: CourseConstraintChecker
   ) -> Bool {
-    return lhs === rhs 
-    && lhs.constraintsToCheck == rhs.constraintsToCheck
+    return lhs.constraintsToCheck == rhs.constraintsToCheck
   }
 }
